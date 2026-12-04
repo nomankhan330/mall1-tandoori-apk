@@ -1,0 +1,46 @@
+name: Build Mall1 Tandoori Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: 'Laravel Server URL (e.g. https://mall1-tandoori-web.vercel.app)'
+        required: true
+        default: 'https://mall1-tandoori-web.vercel.app'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Mall1 Tandoori APK
+        run: |
+          URL="${{ github.event.inputs.server_url || 'https://mall1-tandoori-web.vercel.app' }}"
+          echo "Building APK for SERVER_URL=$URL"
+          gradle assembleRelease -PSERVER_URL="$URL"
+
+      - name: Rename APK to Mall1Tandoori-base.apk
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk Mall1Tandoori-base.apk
+
+      - name: Upload Mall1Tandoori-base.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mall1Tandoori-APK
+          path: Mall1Tandoori-base.apk

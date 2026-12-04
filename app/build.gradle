@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+}
+
+def serverUrlProp = project.hasProperty('SERVER_URL') ? project.property('SERVER_URL') : 'https://mall1-tandoori-web.vercel.app'
+
+android {
+    namespace 'com.mall1tandoori.commandcenter'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mall1tandoori.commandcenter"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+
+        buildConfigField "String", "SERVER_URL", "\"${serverUrlProp}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+        debug {
+            debuggable true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
